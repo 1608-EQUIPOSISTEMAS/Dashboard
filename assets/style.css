@@ -1,0 +1,526 @@
+/* ============================================
+   WE BUSINESS — Dashboard de Métricas
+   Sistema de diseño minimalista pastel
+   ============================================ */
+
+:root {
+  /* Fondo y superficies */
+  --color-bg:           #FAFAF9;
+  --color-card:         #FFFFFF;
+  --color-divider:      #F0EFEC;
+
+  /* Tipografía */
+  --color-text:         #2A2D34;
+  --color-text-soft:    #6B7280;
+  --color-text-muted:   #A8ADB7;
+
+  /* Acentos pastel por red */
+  --color-linkedin:     #A8C7E5;  /* azul polvo */
+  --color-instagram:    #F5C2C7;  /* rosa polvo */
+  --color-facebook:     #B8C6E0;  /* índigo claro */
+
+  /* Tendencia */
+  --color-positive:     #2D7B3F;
+  --color-positive-bg:  #E5F0E5;
+  --color-negative:     #B84545;
+  --color-negative-bg:  #F5E0E0;
+
+  /* Sombras y bordes */
+  --shadow-card:        0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover:  0 4px 16px rgba(0, 0, 0, 0.06);
+
+  --radius-sm:          8px;
+  --radius-md:          12px;
+  --radius-lg:          16px;
+
+  /* Escala de espacio */
+  --space-xs:   0.5rem;
+  --space-sm:   0.75rem;
+  --space-md:   1.5rem;
+  --space-lg:   2rem;
+  --space-xl:   3rem;
+}
+
+/* Reset suave */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-card);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.brand__logo {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.brand__name {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--color-text-soft);
+}
+
+.site-title {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+.date-selector {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path fill='none' stroke='%236B7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M3 4.5l3 3 3-3'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 12px;
+  padding: 0.5rem 2rem 0.5rem 0.875rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-divider);
+  cursor: pointer;
+  min-width: 180px;
+  text-transform: capitalize;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.date-selector:hover {
+  border-color: var(--color-text-muted);
+}
+
+.date-selector:focus {
+  outline: none;
+  border-color: var(--color-text-soft);
+  box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.08);
+}
+
+/* ============================================
+   Layout principal
+   ============================================ */
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+/* ============================================
+   Brand Card (portada)
+   ============================================ */
+
+.brand-card {
+  position: relative;
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+}
+
+.brand-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+/* Accent bar de color en el borde superior */
+.brand-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.brand-card[data-platform="linkedin"]::before  { background: var(--color-linkedin); }
+.brand-card[data-platform="instagram"]::before { background: var(--color-instagram); }
+.brand-card[data-platform="facebook"]::before  { background: var(--color-facebook); }
+
+/* Header: logo + título + seguidores (número grande) */
+.brand-card__header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.brand-card__logo {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.brand-card[data-platform="linkedin"]  .brand-card__logo { background: var(--color-linkedin); }
+.brand-card[data-platform="instagram"] .brand-card__logo { background: var(--color-instagram); }
+.brand-card[data-platform="facebook"]  .brand-card__logo { background: var(--color-facebook); }
+
+.brand-card__title-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-card__title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.brand-card__subtitle {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.brand-card__followers {
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grid 2x2 de KPIs */
+.brand-card__kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  flex: 1;
+}
+
+/* ============================================
+   KPI
+   ============================================ */
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.kpi__label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.kpi__value {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-top: 0.125rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.kpi__delta--positive {
+  color: var(--color-positive);
+  background: var(--color-positive-bg);
+}
+
+.kpi__delta--negative {
+  color: var(--color-negative);
+  background: var(--color-negative-bg);
+}
+
+.kpi__delta--neutral {
+  color: var(--color-text-muted);
+  background: var(--color-divider);
+}
+
+/* ============================================
+   Link al detalle
+   ============================================ */
+
+.brand-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-soft);
+  text-decoration: none;
+  align-self: flex-start;
+  margin-top: var(--space-xs);
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.brand-card__link:hover {
+  color: var(--color-text);
+  gap: 0.5rem;
+}
+
+/* ============================================
+   Gráficos de portada (sección comparativa)
+   ============================================ */
+
+.portada-charts {
+  margin-top: var(--space-xl);
+}
+
+.portada-charts__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+/* ============================================
+   Navegación (páginas de detalle)
+   ============================================ */
+
+.page-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.page-nav a {
+  color: var(--color-text-soft);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.page-nav a:hover { color: var(--color-text); }
+
+.page-nav__sep { color: var(--color-text-muted); }
+
+.page-nav__current {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* ============================================
+   KPI banner (detalle)
+   ============================================ */
+
+.kpi-banner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.kpi-stat {
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kpi-stat__label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.kpi-stat__value {
+  font-size: 1.625rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+/* ============================================
+   Grid de gráficos
+   ============================================ */
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.chart-card {
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.chart-card__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  letter-spacing: 0.02em;
+}
+
+.chart-card__canvas-wrap {
+  position: relative;
+  height: 240px;
+}
+
+/* ============================================
+   Tabla de detalle mensual
+   ============================================ */
+
+.section-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-sm);
+}
+
+.table-wrap {
+  background: var(--color-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow-x: auto;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.detail-table th {
+  text-align: left;
+  padding: 0.875rem 1rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-divider);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.detail-table td {
+  padding: 0.75rem 1rem;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-divider);
+  white-space: nowrap;
+}
+
+.detail-table tr:last-child td { border-bottom: none; }
+
+.detail-table tr:hover td { background: var(--color-bg); }
+
+.detail-table td.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ============================================
+   Responsive detalle
+   ============================================ */
+
+@media (max-width: 900px) {
+  .kpi-banner { grid-template-columns: repeat(2, 1fr); }
+  .chart-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+.site-footer {
+  text-align: center;
+  padding: var(--space-md);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: var(--space-md);
+  }
+
+  .site-header {
+    flex-direction: column;
+    gap: var(--space-sm);
+    text-align: center;
+  }
+}

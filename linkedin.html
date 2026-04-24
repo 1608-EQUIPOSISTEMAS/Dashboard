@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn — WE Business</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/dashboard.js" defer></script>
+  <script src="assets/detail.js" defer></script>
+</head>
+<body data-page-platform="linkedin">
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand__logo">W | E</span>
+      <span class="brand__name">BUSINESS</span>
+    </div>
+    <nav class="page-nav">
+      <a href="index.html">← Resumen</a>
+      <span class="page-nav__sep">/</span>
+      <span class="page-nav__current">LinkedIn</span>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="kpi-banner">
+      <div class="kpi-stat">
+        <span class="kpi-stat__label">Visualizaciones totales</span>
+        <span class="kpi-stat__value" data-stat="total-views">—</span>
+      </div>
+      <div class="kpi-stat">
+        <span class="kpi-stat__label">Interacciones totales</span>
+        <span class="kpi-stat__value" data-stat="total-interactions">—</span>
+      </div>
+      <div class="kpi-stat">
+        <span class="kpi-stat__label">Engagement promedio</span>
+        <span class="kpi-stat__value" data-stat="avg-engagement">—</span>
+      </div>
+      <div class="kpi-stat">
+        <span class="kpi-stat__label">Seguidores actuales</span>
+        <span class="kpi-stat__value" data-stat="total-followers">—</span>
+      </div>
+    </section>
+
+    <section class="chart-grid">
+      <div class="chart-card">
+        <h3 class="chart-card__title">Tasa de Engagement</h3>
+        <div class="chart-card__canvas-wrap">
+          <canvas id="chart-engagement"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3 class="chart-card__title">Visualizaciones mensuales</h3>
+        <div class="chart-card__canvas-wrap">
+          <canvas id="chart-views"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3 class="chart-card__title">Interacciones mensuales</h3>
+        <div class="chart-card__canvas-wrap">
+          <canvas id="chart-interactions"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3 class="chart-card__title" id="chart-specific-title">—</h3>
+        <div class="chart-card__canvas-wrap">
+          <canvas id="chart-specific"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3 class="section-title">Detalle mensual</h3>
+      <div class="table-wrap">
+        <table class="detail-table" id="detail-table">
+          <thead><tr><th>Cargando…</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>WE Business · Dashboard de métricas sociales</span>
+  </footer>
+</body>
+</html>
